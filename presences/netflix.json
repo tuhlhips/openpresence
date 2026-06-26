@@ -1,0 +1,23 @@
+{
+  "id": "netflix",
+  "name": "Netflix",
+  "service": "Netflix",
+  "version": "1.0.0",
+  "author": "OpenPresence",
+  "match": [
+    { "hostEquals": "www.netflix.com" },
+    { "hostEquals": "netflix.com" }
+  ],
+  "clientId": "1313847650956644394",
+  "presence": {
+    "details": "Watching $title",
+    "state": "$episode",
+    "largeImageKey": "netflix",
+    "largeImageText": "Netflix",
+    "buttons": [{ "label": "Watch", "url": "$url" }]
+  },
+  "scrapers": {
+    "title": "document.querySelector('.video-title h4, .preview-modal-title')?.textContent?.trim() || document.querySelector('meta[property=\"og:title\"]')?.content",
+    "episode": "document.querySelector('.video-title .episode-title, .preview-modal-seasonsEpisodes')?.textContent?.trim()"
+  }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400">
+  <title>OpenPresence</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #5865F2 0%, #7289DA 100%);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .status-dot.connected { background: #43B581; }
+    .status-dot.disconnected { background: #ED4245; }
+
+    .status-bar {
+      background: #16213e;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      border-bottom: 1px solid #1a1a3e;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .toggle input { display: none; }
+
+    .toggle .slider {
+      position: absolute;
+      inset: 0;
+      background: #333;
+      border-radius: 24px;
+      transition: 0.2s;
+    }
+
+    .toggle .slider::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .toggle input:checked + .slider { background: #43B581; }
+    .toggle input:checked + .slider::before { transform: translateX(20px); }
+
+    .presences {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .presence-item {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #1a1a3e;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .presence-item:hover { background: #16213e; }
+    .presence-item.active { background: #1a2744; border-left: 3px solid #5865F2; }
+
+    .presence-icon {
+      font-size: 24px;
+      width: 36px;
+      text-align: center;
+    }
+
+    .presence-info { flex: 1; }
+
+    .presence-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .presence-url {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .presence-active-badge {
+      font-size: 10px;
+      background: #43B581;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .footer {
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 11px;
+      color: #666;
+      border-top: 1px solid #1a1a3e;
+    }
+
+    .footer a {
+      color: #7289DA;
+      text-decoration: none;
+    }
+
+    .empty {
+      padding: 30px 20px;
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* Scrollbar */
+    .presences::-webkit-scrollbar { width: 6px; }
+    .presences::-webkit-scrollbar-track { background: transparent; }
+    .presences::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>OpenPresence</h1>
+    <div id="status-badge">
+      <span class="status-dot disconnected" id="status-dot"></span>
+      <span id="status-text" style="color: white; font-size: 13px;">Disconnected</span>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <div id="user-info">
+      <span id="user-avatar" style="font-size: 18px;"></span>
+      <span id="user-name" style="margin-left: 8px; font-size: 13px;">Not connected</span>
+    </div>
+    <label class="toggle">
+      <input type="checkbox" id="enable-toggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="presences" id="presences-list">
+    <div class="empty">Loading presences...</div>
+  </div>
+
+  <div class="footer">
+    <strong>OpenPresence</strong> v1.0.0 — Free Discord Rich Presence<br>
+    No accounts. No paywall. Just vibes.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

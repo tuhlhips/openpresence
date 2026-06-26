@@ -1,0 +1,27 @@
+{
+  "id": "youtube",
+  "name": "YouTube",
+  "service": "YouTube",
+  "version": "1.0.0",
+  "author": "OpenPresence",
+  "match": [
+    { "hostEquals": "www.youtube.com" },
+    { "hostEquals": "youtube.com" }
+  ],
+  "clientId": "1313847650956644394",
+  "presence": {
+    "details": "Watching $title",
+    "state": "$channel",
+    "largeImageKey": "youtube",
+    "largeImageText": "YouTube",
+    "smallImageKey": "play",
+    "smallImageText": "Playing",
+    "buttons": [{ "label": "Watch", "url": "$url" }]
+  },
+  "scrapers": {
+    "title": "document.querySelector('meta[name=\"title\"]')?.content || document.title?.replace(' - YouTube', '').trim()",
+    "channel": "document.querySelector('ytd-channel-name a, #channel-name a')?.textContent?.trim() || document.querySelector('link[itemprop=\"name\"]')?.content",
+    "isPlaying": "!document.querySelector('.ytp-play-button[aria-label=\"Play\"]')",
+    "videoId": "new URLSearchParams(location.search).get('v')"
+  }
+}

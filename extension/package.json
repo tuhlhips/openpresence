@@ -1,0 +1,9 @@
+{
+  "name": "openpresence-extension",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "cp -r src/ popup/ icons/ dist/ && cp manifest.json dist/"
+  },
+  "license": "MIT"
+}

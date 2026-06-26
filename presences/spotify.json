@@ -1,0 +1,25 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "service": "Spotify",
+  "version": "1.0.0",
+  "author": "OpenPresence",
+  "match": [
+    { "hostEquals": "open.spotify.com" }
+  ],
+  "clientId": "1313847650956644394",
+  "presence": {
+    "details": "$song",
+    "state": "$artist",
+    "largeImageKey": "spotify",
+    "largeImageText": "Spotify",
+    "smallImageKey": "music",
+    "smallImageText": "Listening",
+    "buttons": [{ "label": "Listen", "url": "$url" }]
+  },
+  "scrapers": {
+    "song": "document.querySelector('[data-testid=\"now-playing-track\"] a, .track-info__name a')?.textContent?.trim() || document.querySelector('meta[property=\"og:title\"]')?.content?.split(' - ')?.[0]",
+    "artist": "document.querySelector('[data-testid=\"now-playing-artist\"] a, .track-info__artists a')?.textContent?.trim() || document.querySelector('meta[property=\"og:title\"]')?.content?.split(' - ')?.[1]",
+    "isPlaying": "!document.querySelector('[data-testid=\"play-button\"] [aria-label=\"Play\"]')"
+  }
+}

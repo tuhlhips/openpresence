@@ -1,0 +1,14 @@
+{
+  "name": "openpresence",
+  "version": "1.0.0",
+  "description": "Free, open-source Discord Rich Presence for the web — no accounts, no paywall.",
+  "private": true,
+  "workspaces": ["app", "extension"],
+  "scripts": {
+    "app:dev": "cd app && npm run dev",
+    "app:build": "cd app && npm run build",
+    "app:pkg": "cd app && npm run pkg",
+    "ext:build": "cd extension && npm run build"
+  },
+  "license": "MIT"
+}

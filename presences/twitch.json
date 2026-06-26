@@ -1,0 +1,26 @@
+{
+  "id": "twitch",
+  "name": "Twitch",
+  "service": "Twitch",
+  "version": "1.0.0",
+  "author": "OpenPresence",
+  "match": [
+    { "hostEquals": "www.twitch.tv" },
+    { "hostEquals": "twitch.tv" }
+  ],
+  "clientId": "1313847650956644394",
+  "presence": {
+    "details": "$title",
+    "state": "$streamer",
+    "largeImageKey": "twitch",
+    "largeImageText": "Twitch",
+    "smallImageKey": "live",
+    "smallImageText": "Live",
+    "buttons": [{ "label": "Watch", "url": "$url" }]
+  },
+  "scrapers": {
+    "streamer": "document.querySelector('.channel-name, [data-a-target=\"channel-header-offline-channel-name\"]')?.textContent?.trim() || document.querySelector('meta[property=\"og:title\"]')?.content?.split(' - ')?.[0]",
+    "title": "document.querySelector('[data-a-target=\"stream-game-header\"] .tw-title, .stream-title')?.textContent?.trim() || document.querySelector('meta[name=\"description\"]')?.content?.split(' - ')?.[1]?.trim()",
+    "isLive": "!!document.querySelector('.live-indicator, [data-a-target=\"player-play-pause-button\"]')"
+  }
+}

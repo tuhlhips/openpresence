@@ -1,0 +1,23 @@
+{
+  "id": "niggamovies",
+  "name": "NiggaMovies",
+  "service": "NiggaMovies",
+  "version": "1.0.0",
+  "author": "OpenPresence",
+  "match": [
+    { "hostEquals": "niggamovies.org" },
+    { "hostEquals": "www.niggamovies.org" }
+  ],
+  "clientId": "1313847650956644394",
+  "presence": {
+    "details": "$title",
+    "state": "$type",
+    "largeImageKey": "niggamovies",
+    "largeImageText": "NiggaMovies",
+    "buttons": [{ "label": "Watch", "url": "$url" }]
+  },
+  "scrapers": {
+    "title": "document.querySelector('h1, .movie-title, .detail-title')?.textContent?.trim() || document.querySelector('meta[property=\"og:title\"]')?.content",
+    "type": "location.pathname.includes('/tv/') ? 'TV Show' : location.pathname.includes('/movie/') ? 'Movie' : 'Browsing'"
+  }
+}

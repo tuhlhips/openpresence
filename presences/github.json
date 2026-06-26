@@ -1,0 +1,22 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "service": "GitHub",
+  "version": "1.0.0",
+  "author": "OpenPresence",
+  "match": [
+    { "hostEquals": "github.com" }
+  ],
+  "clientId": "1313847650956644394",
+  "presence": {
+    "details": "$repo",
+    "state": "$page",
+    "largeImageKey": "github",
+    "largeImageText": "GitHub",
+    "buttons": [{ "label": "View", "url": "$url" }]
+  },
+  "scrapers": {
+    "repo": "(() => { const p = location.pathname.split('/').filter(Boolean); return p.length >= 2 ? p[0]+'/'+p[1] : 'GitHub' })()",
+    "page": "(() => { const p = location.pathname.split('/').filter(Boolean); return p.length === 2 ? 'Repository' : p[2] === 'issues' ? 'Issues' : p[2] === 'pulls' ? 'Pull Requests' : p[2] === 'actions' ? 'Actions' : p.length > 2 ? p.slice(2).join('/') : 'Home' })()"
+  }
+}
